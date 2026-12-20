@@ -1,3 +1,4 @@
+import { changeInventory } from "../catalogue";
 import React, { useState } from "react";
 import { useLoaderData, useParams } from "react-router-dom";
 import { Button, Label, TextInput, Select, Textarea } from "flowbite-react";
@@ -78,26 +79,18 @@ const EditBooks = () => {
     };
 
     //Update the book data
-    fetch(`import.meta.env.VITE_API_URL/update-book/${id}`, {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(bookData),
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data) {
-          alert("Book Updated Successfully");
-        }
-      });
+    changeInventory(`/update-book/${id}`, "PATCH", bookData)
+      .then(() => {
+        alert("Book updated.");
+      })
+      .catch(error => alert(error.message));
   };
   return (
     <>
       <div>
         <div className=" px-4 my-12 border p-6 bg-transparent rounded-[10px] backdrop-blur">
           <h2 className=" mb-8 text-3xl font-bold text-center">
-            Upadte the book data
+            Update the book data
           </h2>
           <form
             onSubmit={handleupdate}

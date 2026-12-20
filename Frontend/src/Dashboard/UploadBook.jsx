@@ -1,3 +1,4 @@
+import { changeInventory } from "../catalogue";
 import { useState } from "react";
 import { Button, Label, TextInput, Select, Textarea } from "flowbite-react";
 
@@ -65,20 +66,12 @@ const UploadBook = () => {
       bookPDFURL,
     };
     //Send data to backend
-    fetch(`${import.meta.env.VITE_API_URL}/upload-book`, {
-      method: "POST",
-      body: JSON.stringify(bookData),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data) {
-          alert("Book Uploaded Successfully");
-        }
+    changeInventory(`/upload-book`, "POST", bookData)
+      .then(() => {
         form.reset();
-      });
+        alert("Book uploaded.");
+      })
+      .catch(error => alert(error.message));
   };
   return (
     <>

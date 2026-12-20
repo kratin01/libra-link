@@ -1,4 +1,4 @@
-import  { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 //React Icons
@@ -38,13 +38,13 @@ const Navbar = () => {
   const navItems = [
     { link: "Home", path: "/" },
     { link: "Shop", path: "/shop" },
-    { link: "Blog", path: "/blog" },
+    { link: "Reading list", path: "/shop?saved=1" },
     { link: "About", path: "/about" },
-    { link: "Sell Your Book", path: "/admin/dashboard" },
+    { link: user ? "Dashboard" : "Sign in", path: user ? "/admin/dashboard" : "/login" },
   ];
 
   return (
-    <header className=" w-full bg-transparent fixed top-0 left-0 right-0 transition-all ease-in duration-300">
+    <header className=" w-full bg-white z-50 fixed top-0 left-0 right-0 transition-all ease-in duration-300">
       <nav
         className={` py-4 lg:px-24 px-4 ${
           isSticky ? " sticky top-0 right-0 left-0 bg-blue-200" : ""
@@ -60,7 +60,7 @@ const Navbar = () => {
           </Link>
 
           {/* Nav Items */}
-          <ul className=" md:flex space-x-12 hidden">
+          <ul className=" md:flex gap-5 lg:gap-10 hidden">
             {navItems.map(({ link, path }) => (
               <Link
                 key={path}
@@ -72,21 +72,12 @@ const Navbar = () => {
             ))}
           </ul>
 
-          {/* Button for lg devices */}
-
-          <div className=" space-x-12 hidden lg:flex items-center ">
-            <button>
-              <FaBarsStaggered className="w-5 hover:text-blue-700 " />
-            </button>
-            {
-              user ? <Link to="/admin/dashboard" className="bg-blue-700 text-white px-4 py-2 rounded-md">Dashboard</Link> : <Link to="/login" className="bg-blue-700 text-white px-4 py-2 rounded-md">Login</Link>
-            }
-          </div>
-
           {/* Button for md and sm devices */}
           <div className="md:hidden">
             <button
               onClick={toggleMenu}
+              aria-expanded={isMenuOpen}
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               className="text-black focus:outline-none"
             >
               {isMenuOpen ? (
@@ -101,7 +92,7 @@ const Navbar = () => {
         {/* navItems for md and sm devices */}
 
         <div
-          className={` space-y-4 px-4 mt-12 py-7 bg-blue-700 ${
+          className={` md:hidden space-y-4 px-4 mt-16 py-7 bg-blue-700 ${
             isMenuOpen ? " block fixed top-0 right-0 left-0" : " hidden"
           } `}
         >
@@ -109,6 +100,7 @@ const Navbar = () => {
             <Link
               key={path}
               to={path}
+              onClick={() => setMenuOpen(false)}
               className=" block text-base text-white uppercase cursor-pointer "
             >
               {link}

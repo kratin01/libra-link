@@ -1,3 +1,4 @@
+import { loadBook } from "../catalogue";
 import {
     createBrowserRouter,
     
@@ -40,13 +41,14 @@ import Logout from "../Components/Logout";
         },{
           path:"/book/:id",
           element:<SingleBook/>,
-          loader: ({params})=> fetch(`import.meta.env.VITE_API_URL/book/${params.id}`).then((res)=>res.json())
+          loader: loadBook,
+          errorElement: <div className="p-32">Book unavailable. <a className="underline" href="/shop">All books</a></div>
         }
       ]
     },
     {
       path: "/admin/dashboard",
-      element:<DashboardInterface/>,
+      element:<Privateroute><DashboardInterface/></Privateroute>,
       children:[
         {
           path:"/admin/dashboard",
@@ -61,7 +63,8 @@ import Logout from "../Components/Logout";
         },{
           path:"/admin/dashboard/edit-books/:id",
           element:<EditBooks/>,
-          loader: ({params})=> fetch(`import.meta.env.VITE_API_URL/book/${params.id}`).then((res)=>res.json())
+          loader: loadBook,
+          errorElement: <div className="p-32">Book unavailable. <a className="underline" href="/shop">All books</a></div>
           
         }
       ]

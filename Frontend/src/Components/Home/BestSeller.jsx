@@ -1,3 +1,4 @@
+import { books } from "../../catalogue";
 import { useEffect, useState } from "react";
 import BookCard from "../cardSwipper/BookCard";
 import { motion } from "framer-motion";
@@ -6,8 +7,7 @@ import { fadeIn } from "../../variants.js";
 const FavBook = () => {
   const [favBook, setFavBook] = useState([]);
   useEffect(() => {
-    fetch(`${import.meta.env.VITE_API_URL}/get-books`)
-      .then((res) => res.json())
+    books()
       .then((data) => {
         setFavBook(data.slice(0, 7)); // Update state and then apply slice
       })
@@ -21,7 +21,7 @@ const FavBook = () => {
       whileInView={"show"}
       viewport={{ once: false, amount: 0.5 }} //amount is the percentage of the component that should be visible before it is triggered if 0.5 then 50% of the component should be visible before it is triggered
     >
-      <BookCard favBook={favBook} headling="Our Best Seller" />
+      <BookCard favBook={favBook} headling="Featured books" />
     </motion.div>
   );
 };

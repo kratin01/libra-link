@@ -1,24 +1,22 @@
+import { changeInventory, api } from "../catalogue";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 const Manageyourbooks = () => {
   const [books, setBooks] = useState([]);
   useEffect(() => {
-    fetch(`${import.meta.env.VITE_API_URL}/get-books`)
+    fetch(`${api}/get-books`)
       .then((res) => res.json())
       .then((data) => setBooks(data))
       .catch((err) => console.log(err));
   }, []);
 
   const handledelete = (id) => {
-    fetch(`${import.meta.env.VITE_API_URL}/delete-book/${id}`, {
-      method: "DELETE",
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data) {
-          alert("Book Deleted Successfully");
-        }
-      });
+    changeInventory(`/delete-book/${id}`, "DELETE")
+      .then(() => {
+        setBooks(previous => previous.filter(book => book._id !== id));
+        alert("Book deleted.");
+      })
+      .catch(error => alert(error.message));
   };
 
   return (
